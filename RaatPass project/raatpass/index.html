@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>RaatPass night check</title>
+<meta name="claude:search" content="RaatPass, a phone tool that checks the back of a tractor-trolley or truck before it goes out at night. It compares two photos, torch off and torch on, says which tail lamps work and which reflectors are missing, lists the fix in English and Hindi, and keeps a log. Dark night-road look with red and white tape stripes. Also: tail light checker, reflective tape inspection.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0d0f14;--panel:#171b23;--line:#323947;--ink:#f3f1ea;--dim:#b4bac6;--red:#e5262b;--go:#1f9d57;--tape:#f3f1ea}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Mukta,"Noto Sans Devanagari",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}h2{font-size:30px;line-height:1.1;font-weight:800}
+.in{max-width:1180px;margin:auto;padding-inline:16px}
+button,select,input,.file{font:inherit;color:inherit}
+button,.file{min-height:46px;padding:8px 18px;border:1px solid var(--line);background:var(--panel);border-radius:6px;cursor:pointer;font-weight:600;display:inline-flex;align-items:center}
+button:hover,.file:hover{border-color:var(--dim)}
+:focus-visible,.file:focus-within{outline:3px solid #ffd23f;outline-offset:2px}
+.main{background:var(--ink);color:#14161b;border-color:var(--ink)}
+.tape{height:12px;background:repeating-linear-gradient(90deg,var(--red) 0 60px,var(--tape) 60px 120px)}
+.dim{color:var(--dim)}[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<style>
+header .in{display:flex;flex-wrap:wrap;gap:4px 20px;align-items:baseline;padding-block:14px}
+header h1{font-size:32px;font-weight:800;line-height:1.1}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 12px}
+.tabs button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+.src{min-height:48px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px}
+.src input[type=file]{position:absolute;opacity:0;width:1px;height:1px}
+.src select{min-height:46px;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:6px 12px;max-width:100%}
+.work{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:20px;align-items:stretch}
+.shots{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-content:start}
+figure{margin:0;position:relative}figure canvas{width:100%;display:block;background:#000;border-radius:4px;touch-action:none;cursor:crosshair}
+figcaption{padding-top:4px;font-weight:600}
+.ans{background:var(--panel);border-radius:8px;overflow:hidden;display:flex;flex-direction:column}
+.big{padding:14px 20px;font-size:34px;font-weight:800;line-height:1.15;background:var(--line)}
+.big small{display:block;font-size:20px;font-weight:600}
+.ans.pass .big{background:var(--go)}.ans.fix .big{background:var(--red)}
+.body{padding:14px 20px 18px;display:grid;gap:12px}
+.grid4{display:grid;grid-template-columns:auto 1fr 1fr;gap:4px 14px}
+.grid4 b{font-weight:800}.bad{color:#ff8a80}.good{color:#7fe0a8}
+ol{margin:0;padding-left:22px}ol li+li{margin-top:6px}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+@media(max-width:820px){.work{grid-template-columns:minmax(0,1fr)}}
+video{width:100%;max-height:60vh;background:#000;border-radius:4px}
+</style>
+<header><div class="in"><h1>RaatPass <span lang="hi">रात पास</span></h1><p class="dim">Two photos. Which lamps work, which reflectors are missing, what to fix before the road.</p></div></header>
+<div class="tape"></div>
+<main class="in">
+  <div class="tabs" role="group" aria-label="Where the photos come from">
+    <button id="t-demo" aria-pressed="true">Try samples</button><button id="t-photo" aria-pressed="false">Use two photos</button><button id="t-live" aria-pressed="false">Live camera</button>
+  </div>
+  <div class="src" id="s-demo"><label for="pick">Sample</label><select id="pick"></select><span class="dim">Simulated images, not photographs.</span></div>
+  <div class="src" id="s-photo" hidden>
+    <label class="file">1. Photo, torch off<input id="f-off" type="file" accept="image/*"></label>
+    <label class="file">2. Photo, flash on<input id="f-on" type="file" accept="image/*"></label>
+    <span class="dim">Stand 3 to 6 m behind, after dark. Same spot, same zoom, no night mode. Then drag a box around the vehicle's body and lamps.</span>
+  </div>
+  <div id="s-live" hidden><div class="src"><button class="main" id="snap">Take the pair</button><span class="dim" id="livemsg">Stand 3 to 6 m behind and hold still for one second.</span></div><video id="vid" playsinline muted></video></div>
+  <section class="work" id="work">
+    <div class="shots">
+      <figure><canvas id="c-off" width="640" height="480" role="img" aria-label="Photo with torch off"></canvas><figcaption>Torch off</figcaption></figure>
+      <figure><canvas id="c-on" width="640" height="480" role="img" aria-label="Photo with torch on"></canvas><figcaption>Torch on</figcaption></figure>
+      <p class="dim" style="grid-column:1/-1">A working lamp shines in both. A reflector shines only with the torch. Paint shines in neither. Drag on a photo to move the white box.</p>
+    </div>
+    <div class="ans" id="ans" aria-live="polite"><div class="big" id="big">Checking</div><div class="body">
+      <div class="grid4" id="parts"></div>
+      <ol id="fix"></ol>
+      <div class="row"><button id="say">Say it in Hindi</button><button class="main" id="save">Save to log</button></div>
+      <p class="dim" id="note"></p>
+    </div></div>
+  </section>
+</main>
+<style>
+.why{background:#e9e4d6;color:#17191e;margin-top:44px;padding-block:40px}
+.why .in{display:grid;gap:18px}.why label{font-weight:600}
+.why input{width:min(440px,100%);height:44px;accent-color:#c81e23}
+.bar{display:grid;grid-template-columns:210px 1fr;gap:10px;align-items:center;margin-top:8px}
+.bar i{display:block;height:40px;background:#17191e;color:#fff;font-style:normal;font-weight:800;padding:6px 12px;white-space:nowrap}
+.bar i.s{background:#c81e23}
+@media(max-width:600px){.bar{grid-template-columns:1fr;gap:2px}}
+</style>
+<section class="why"><div class="in">
+  <h2 id="whyt"></h2>
+  <div><label for="spd">Rider's speed: <output id="spdo"></output></label><br><input id="spd" type="range" min="30" max="100" step="5" value="60"></div>
+  <div id="bars"></div>
+  <p>Stopping distance uses 2.5 s to react and 0.35 friction on a dry road, the values used in Indian road design. The 50 m at which a dark trolley is first seen on low beam is an assumption, to be measured in the pilot.</p>
+</div></section>
+<style>
+.log{padding-block:40px}.log table{border-collapse:collapse;width:100%;margin-top:14px}.log td,.log th{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left}.scroll{overflow-x:auto}
+.kpi{display:flex;flex-wrap:wrap;gap:8px 44px;margin-top:12px}.kpi b{display:block;font-size:38px;line-height:1.1;font-weight:800}
+.log td button{min-height:44px;padding:4px 12px}
+</style>
+<section class="log in">
+  <h2>Gate log</h2>
+  <div class="kpi" id="kpi"></div>
+  <div class="scroll"><table><thead><tr><th>Time</th><th>Vehicle or token</th><th>Result</th><th>To fix</th><th>Was the check right?</th></tr></thead><tbody id="rows"></tbody></table></div>
+  <div class="row" style="margin-top:14px"><button id="copy">Copy log as CSV</button><button id="undo">Undo last</button></div>
+  <p class="dim" id="logmsg" style="margin-top:8px">The log stays on this phone. Photos are never saved or sent.</p>
+</section>
+<script src="detector.js"></script>
+<script src="scene.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

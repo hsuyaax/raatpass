@@ -1,0 +1,11 @@
+/* node tests/report.js  -> prints the tables and writes tests/results.json */
+const fs = require('fs'), path = require('path'), all = fs.readdirSync(__dirname).filter(f => /^out-\d+\.json$/.test(f)).flatMap(f => JSON.parse(fs.readFileSync(path.join(__dirname, f))));
+const main = all.filter(r => r.seed >= 10000 && r.seed < 90000), sweep = all.filter(r => r.seed >= 90000);
+const wil = (k, n) => { if (!n) return null; const z = 1.96, p = k / n, d = 1 + z * z / n, c = p + z * z / (2 * n), e = z * Math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)); return [(c - e) / d, (c + e) / d].map(v => +(100 * v).toFixed(1)); };
+const rate = (rows, keys, who, want) => { let k = 0, n = 0; for (const r of rows) for (const q of keys) if (r.truth[q] === want) { n++; if (r[who][q] === want) k++; } return { right: k, of: n, pct: n ? +(100 * k / n).toFixed(1) : null, ci: wil(k, n) }; };
+const out = { scenes: main.length };
+for (const w of ['pair', 'single']) out[w] = { deadLampCaught: rate(main, ['lampL', 'lampR'], w, false), workingLampOk: rate(main, ['lampL', 'lampR'], w, true), missingReflectorCaught: rate(main, ['refL', 'refR'], w, false), reflectorOk: rate(main, ['refL', 'refR'], w, true), unsafeHeld: rate(main, ['pass'], w, false), safePassed: rate(main, ['pass'], w, true) };
+out.byWear = [[0.05, 0.15], [0.15, 0.4], [0.4, 1.01]].map(([a, b]) => ({ wear: a + '-' + b, reflectorOk: rate(main.filter(r => r.o.ra >= a && r.o.ra < b), ['refL', 'refR'], 'pair', true) }));
+out.byShake = [[0, 5], [5, 10], [10, 14.1]].map(([a, b]) => { const m = main.filter(r => r.o.shake >= a && r.o.shake < b); return { shakePx: a + '-' + b, unsafeHeld: rate(m, ['pass'], 'pair', false), safePassed: rate(m, ['pass'], 'pair', true) }; });
+out.byLight = [...new Set(sweep.map(r => r.o.ambient))].sort((a, b) => a - b).map(l => { const m = sweep.filter(r => r.o.ambient === l); return { lux: l, n: m.length, lampOk: rate(m, ['lampL', 'lampR'], 'pair', true), refOk: rate(m, ['refL', 'refR'], 'pair', true), deadLampCaught: rate(m, ['lampL', 'lampR'], 'pair', false), missingReflectorCaught: rate(m, ['refL', 'refR'], 'pair', false) }; });
+fs.writeFileSync(path.join(__dirname, 'results.json'), JSON.stringify(out, null, 1)); console.log(JSON.stringify(out, null, 1));

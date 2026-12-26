@@ -1,0 +1,540 @@
+{
+ "scenes": 1200,
+ "pair": {
+  "deadLampCaught": {
+   "right": 1057,
+   "of": 1057,
+   "pct": 100,
+   "ci": [
+    99.6,
+    100
+   ]
+  },
+  "workingLampOk": {
+   "right": 1334,
+   "of": 1343,
+   "pct": 99.3,
+   "ci": [
+    98.7,
+    99.6
+   ]
+  },
+  "missingReflectorCaught": {
+   "right": 780,
+   "of": 780,
+   "pct": 100,
+   "ci": [
+    99.5,
+    100
+   ]
+  },
+  "reflectorOk": {
+   "right": 1611,
+   "of": 1620,
+   "pct": 99.4,
+   "ci": [
+    98.9,
+    99.7
+   ]
+  },
+  "unsafeHeld": {
+   "right": 1050,
+   "of": 1050,
+   "pct": 100,
+   "ci": [
+    99.6,
+    100
+   ]
+  },
+  "safePassed": {
+   "right": 150,
+   "of": 150,
+   "pct": 100,
+   "ci": [
+    97.5,
+    100
+   ]
+  }
+ },
+ "single": {
+  "deadLampCaught": {
+   "right": 536,
+   "of": 1057,
+   "pct": 50.7,
+   "ci": [
+    47.7,
+    53.7
+   ]
+  },
+  "workingLampOk": {
+   "right": 1322,
+   "of": 1343,
+   "pct": 98.4,
+   "ci": [
+    97.6,
+    99
+   ]
+  },
+  "missingReflectorCaught": {
+   "right": 780,
+   "of": 780,
+   "pct": 100,
+   "ci": [
+    99.5,
+    100
+   ]
+  },
+  "reflectorOk": {
+   "right": 0,
+   "of": 1620,
+   "pct": 0,
+   "ci": [
+    0,
+    0.2
+   ]
+  },
+  "unsafeHeld": {
+   "right": 1050,
+   "of": 1050,
+   "pct": 100,
+   "ci": [
+    99.6,
+    100
+   ]
+  },
+  "safePassed": {
+   "right": 0,
+   "of": 150,
+   "pct": 0,
+   "ci": [
+    0,
+    2.5
+   ]
+  }
+ },
+ "byWear": [
+  {
+   "wear": "0.05-0.15",
+   "reflectorOk": {
+    "right": 631,
+    "of": 640,
+    "pct": 98.6,
+    "ci": [
+     97.3,
+     99.3
+    ]
+   }
+  },
+  {
+   "wear": "0.15-0.4",
+   "reflectorOk": {
+    "right": 491,
+    "of": 491,
+    "pct": 100,
+    "ci": [
+     99.2,
+     100
+    ]
+   }
+  },
+  {
+   "wear": "0.4-1.01",
+   "reflectorOk": {
+    "right": 489,
+    "of": 489,
+    "pct": 100,
+    "ci": [
+     99.2,
+     100
+    ]
+   }
+  }
+ ],
+ "byShake": [
+  {
+   "shakePx": "0-5",
+   "unsafeHeld": {
+    "right": 381,
+    "of": 381,
+    "pct": 100,
+    "ci": [
+     99,
+     100
+    ]
+   },
+   "safePassed": {
+    "right": 44,
+    "of": 44,
+    "pct": 100,
+    "ci": [
+     92,
+     100
+    ]
+   }
+  },
+  {
+   "shakePx": "5-10",
+   "unsafeHeld": {
+    "right": 381,
+    "of": 381,
+    "pct": 100,
+    "ci": [
+     99,
+     100
+    ]
+   },
+   "safePassed": {
+    "right": 59,
+    "of": 59,
+    "pct": 100,
+    "ci": [
+     93.9,
+     100
+    ]
+   }
+  },
+  {
+   "shakePx": "10-14.1",
+   "unsafeHeld": {
+    "right": 288,
+    "of": 288,
+    "pct": 100,
+    "ci": [
+     98.7,
+     100
+    ]
+   },
+   "safePassed": {
+    "right": 47,
+    "of": 47,
+    "pct": 100,
+    "ci": [
+     92.4,
+     100
+    ]
+   }
+  }
+ ],
+ "byLight": [
+  {
+   "lux": 1,
+   "n": 40,
+   "lampOk": {
+    "right": 43,
+    "of": 43,
+    "pct": 100,
+    "ci": [
+     91.8,
+     100
+    ]
+   },
+   "refOk": {
+    "right": 52,
+    "of": 52,
+    "pct": 100,
+    "ci": [
+     93.1,
+     100
+    ]
+   },
+   "deadLampCaught": {
+    "right": 37,
+    "of": 37,
+    "pct": 100,
+    "ci": [
+     90.6,
+     100
+    ]
+   },
+   "missingReflectorCaught": {
+    "right": 28,
+    "of": 28,
+    "pct": 100,
+    "ci": [
+     87.9,
+     100
+    ]
+   }
+  },
+  {
+   "lux": 10,
+   "n": 40,
+   "lampOk": {
+    "right": 50,
+    "of": 50,
+    "pct": 100,
+    "ci": [
+     92.9,
+     100
+    ]
+   },
+   "refOk": {
+    "right": 42,
+    "of": 42,
+    "pct": 100,
+    "ci": [
+     91.6,
+     100
+    ]
+   },
+   "deadLampCaught": {
+    "right": 30,
+    "of": 30,
+    "pct": 100,
+    "ci": [
+     88.6,
+     100
+    ]
+   },
+   "missingReflectorCaught": {
+    "right": 38,
+    "of": 38,
+    "pct": 100,
+    "ci": [
+     90.8,
+     100
+    ]
+   }
+  },
+  {
+   "lux": 30,
+   "n": 40,
+   "lampOk": {
+    "right": 49,
+    "of": 49,
+    "pct": 100,
+    "ci": [
+     92.7,
+     100
+    ]
+   },
+   "refOk": {
+    "right": 53,
+    "of": 53,
+    "pct": 100,
+    "ci": [
+     93.2,
+     100
+    ]
+   },
+   "deadLampCaught": {
+    "right": 31,
+    "of": 31,
+    "pct": 100,
+    "ci": [
+     89,
+     100
+    ]
+   },
+   "missingReflectorCaught": {
+    "right": 27,
+    "of": 27,
+    "pct": 100,
+    "ci": [
+     87.5,
+     100
+    ]
+   }
+  },
+  {
+   "lux": 100,
+   "n": 40,
+   "lampOk": {
+    "right": 47,
+    "of": 47,
+    "pct": 100,
+    "ci": [
+     92.4,
+     100
+    ]
+   },
+   "refOk": {
+    "right": 36,
+    "of": 40,
+    "pct": 90,
+    "ci": [
+     76.9,
+     96
+    ]
+   },
+   "deadLampCaught": {
+    "right": 33,
+    "of": 33,
+    "pct": 100,
+    "ci": [
+     89.6,
+     100
+    ]
+   },
+   "missingReflectorCaught": {
+    "right": 40,
+    "of": 40,
+    "pct": 100,
+    "ci": [
+     91.2,
+     100
+    ]
+   }
+  },
+  {
+   "lux": 300,
+   "n": 40,
+   "lampOk": {
+    "right": 47,
+    "of": 47,
+    "pct": 100,
+    "ci": [
+     92.4,
+     100
+    ]
+   },
+   "refOk": {
+    "right": 32,
+    "of": 58,
+    "pct": 55.2,
+    "ci": [
+     42.5,
+     67.3
+    ]
+   },
+   "deadLampCaught": {
+    "right": 33,
+    "of": 33,
+    "pct": 100,
+    "ci": [
+     89.6,
+     100
+    ]
+   },
+   "missingReflectorCaught": {
+    "right": 22,
+    "of": 22,
+    "pct": 100,
+    "ci": [
+     85.1,
+     100
+    ]
+   }
+  },
+  {
+   "lux": 1000,
+   "n": 40,
+   "lampOk": {
+    "right": 33,
+    "of": 51,
+    "pct": 64.7,
+    "ci": [
+     51,
+     76.4
+    ]
+   },
+   "refOk": {
+    "right": 18,
+    "of": 51,
+    "pct": 35.3,
+    "ci": [
+     23.6,
+     49
+    ]
+   },
+   "deadLampCaught": {
+    "right": 29,
+    "of": 29,
+    "pct": 100,
+    "ci": [
+     88.3,
+     100
+    ]
+   },
+   "missingReflectorCaught": {
+    "right": 29,
+    "of": 29,
+    "pct": 100,
+    "ci": [
+     88.3,
+     100
+    ]
+   }
+  },
+  {
+   "lux": 3000,
+   "n": 40,
+   "lampOk": {
+    "right": 12,
+    "of": 34,
+    "pct": 35.3,
+    "ci": [
+     21.5,
+     52.1
+    ]
+   },
+   "refOk": {
+    "right": 12,
+    "of": 57,
+    "pct": 21.1,
+    "ci": [
+     12.5,
+     33.3
+    ]
+   },
+   "deadLampCaught": {
+    "right": 46,
+    "of": 46,
+    "pct": 100,
+    "ci": [
+     92.3,
+     100
+    ]
+   },
+   "missingReflectorCaught": {
+    "right": 23,
+    "of": 23,
+    "pct": 100,
+    "ci": [
+     85.7,
+     100
+    ]
+   }
+  },
+  {
+   "lux": 10000,
+   "n": 40,
+   "lampOk": {
+    "right": 27,
+    "of": 43,
+    "pct": 62.8,
+    "ci": [
+     47.9,
+     75.6
+    ]
+   },
+   "refOk": {
+    "right": 0,
+    "of": 47,
+    "pct": 0,
+    "ci": [
+     0,
+     7.6
+    ]
+   },
+   "deadLampCaught": {
+    "right": 16,
+    "of": 37,
+    "pct": 43.2,
+    "ci": [
+     28.7,
+     59.1
+    ]
+   },
+   "missingReflectorCaught": {
+    "right": 33,
+    "of": 33,
+    "pct": 100,
+    "ci": [
+     89.6,
+     100
+    ]
+   }
+  }
+ ]
+}
